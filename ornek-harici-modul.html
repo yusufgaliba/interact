@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Örnek Harici HTML Modülü</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; padding: 24px; background: #f8fafc; color: #0f172a; line-height: 1.5; }
+    .box { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px; }
+    button { display: block; width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 0.95rem; }
+    button:hover { border-color: #4f46e5; background: #eef2ff; }
+    .ok { border-color: #059669; background: #ecfdf5; }
+    .err { border-color: #e11d48; background: #fff1f2; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Harici HTML Modülü (Otomatik İlerleme Köprülü)</h2>
+    <p>Bu dosya <code>modules/ornek-harici-modul.html</code> konumundan bağımsız olarak yüklendi. Aşağıdaki soruyu yanıtladığınızda ilerlemeniz ana portala otomatik iletilir:</p>
+    <p><strong>Soru:</strong> Kalbin sağ ventrikülünden çıkan ve kanı akciğerlere taşıyan damar hangisidir?</p>
+    <button onclick="answer(this, false)">A) Aort</button>
+    <button onclick="answer(this, true)">B) Pulmoner arter (Akciğer atardamarı)</button>
+    <button onclick="answer(this, false)">C) Vena kava superior</button>
+    <p id="res" style="font-weight:600;margin-top:12px;"></p>
+  </div>
+  <script>
+    function answer(btn, isCorrect) {
+      btn.className = isCorrect ? "ok" : "err";
+      document.getElementById("res").textContent = isCorrect
+        ? "Doğru! İlerleme (%100, 1 Doğru) ana portala aktarıldı."
+        : "Yanlış cevap. Doğru yanıt Pulmoner arterdir. Sonuç ana portala aktarıldı.";
+      window.parent.postMessage({
+        type: "PORTAL_PROGRESS",
+        progressPct: 100,
+        lastPosition: "Soru 1 / 1 (Tamamlandı)",
+        correctCount: isCorrect ? 1 : 0,
+        wrongCount: isCorrect ? 0 : 1
+      }, "*");
+    }
+  </script>
+</body>
+</html>

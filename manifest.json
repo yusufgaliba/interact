@@ -1,0 +1,9 @@
+{
+  "name": "Modüler Çalışma Portalı",
+  "short_name": "Çalışma Portalı",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#4f46e5",
+  "icons": []
+}
